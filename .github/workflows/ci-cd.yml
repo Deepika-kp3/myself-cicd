@@ -22,10 +22,15 @@ jobs:
           whoami
           pwd
 
+      - name: Check Java and Maven
+        run: |
+          java -version
+          mvn -version
+
       - name: Build
         run: |
           echo "Build started"
-          echo "Installing dependencies..."
+          mvn clean package -DskipTests
           echo "Build completed successfully"
 
   test:
@@ -37,10 +42,15 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Check Java and Maven
+        run: |
+          java -version
+          mvn -version
+
       - name: Run Tests
         run: |
           echo "Testing started"
-          echo "Running tests..."
+          mvn test
           echo "All tests passed"
 
   deploy:
@@ -52,8 +62,17 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Build Application
+        run: |
+          mvn clean package -DskipTests
+
       - name: Deploy Application
         run: |
           echo "Deployment started"
-          echo "Deploying application..."
+          mkdir -p ~/java-deployment
+          cp target/*.jar ~/java-deployment/
           echo "Deployment completed successfully"
+
+      - name: Check Deployment
+        run: |
+          ls -lh ~/java-deployment/
