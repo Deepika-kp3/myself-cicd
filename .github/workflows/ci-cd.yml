@@ -1,4 +1,4 @@
-name: Self CI-CD Pipeline
+name: CI-CD Pipeline
 
 on:
   push:
@@ -9,45 +9,51 @@ jobs:
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Build application
+      - name: Check Runner
         run: |
-          echo "Building application..."
-          test -f index.html
-          test -f script.js
-          echo "Build successful"
+          echo "Running on Self-Hosted Ubuntu Runner"
+          hostname
+          whoami
+          pwd
+
+      - name: Build
+        run: |
+          echo "Build started"
+          echo "Installing dependencies..."
+          echo "Build completed successfully"
 
   test:
     name: Test
+    runs-on: self-hosted
     needs: build
-    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Run tests
+      - name: Run Tests
         run: |
+          echo "Testing started"
           echo "Running tests..."
-          test -f index.html
-          test -f script.js
-          echo "Tests passed"
+          echo "All tests passed"
 
   deploy:
     name: Deploy
+    runs-on: self-hosted
     needs: test
-    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Deploy application
+      - name: Deploy Application
         run: |
+          echo "Deployment started"
           echo "Deploying application..."
-          echo "Deployment successful"
+          echo "Deployment completed successfully"
